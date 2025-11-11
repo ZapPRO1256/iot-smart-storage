@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "author": "Mr Zap",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -48, "left": -23.96, "attrs": {} },
+    {
+      "type": "wokwi-hx711",
+      "id": "cell1",
+      "top": -103,
+      "left": 185,
+      "attrs": { "type": "50kg" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 102.4,
+      "left": 236,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "board-ds18b20", "id": "temp1", "top": -135.53, "left": 23.28, "attrs": {} },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad1",
+      "top": -318.8,
+      "left": -287.7,
+      "attrs": { "columns": "3" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 17.2, "left": 182.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.3", "cell1:GND", "black", [ "h19.2", "v-124.8", "h86.4" ] ],
+    [ "esp:16", "cell1:DT", "white", [ "h28.8", "v-162.7" ] ],
+    [ "esp:4", "cell1:SCK", "gold", [ "h38.4", "v-162.4" ] ],
+    [ "esp:3V3", "cell1:VCC", "red", [ "v-38.4", "h201.75" ] ],
+    [ "esp:GND.3", "lcd1:GND", "black", [ "h96", "v105.6" ] ],
+    [ "esp:5V", "lcd1:VCC", "red", [ "v19.2", "h192.15", "v-28.9" ] ],
+    [ "lcd1:SDA", "esp:21", "blue", [ "h-76.8", "v-124.6" ] ],
+    [ "esp:22", "lcd1:SCL", "green", [ "h76.8", "v162.9" ] ],
+    [ "temp1:VCC", "esp:3V3", "red", [ "v19.2", "h-76.8" ] ],
+    [ "temp1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "temp1:DQ", "esp:2", "green", [ "v57.6", "h96", "v115.2" ] ],
+    [ "keypad1:C1", "esp:12", "green", [ "v0" ] ],
+    [ "keypad1:C2", "esp:14", "green", [ "v0" ] ],
+    [ "keypad1:C3", "esp:27", "green", [ "v0" ] ],
+    [ "keypad1:R1", "esp:26", "green", [ "v0" ] ],
+    [ "keypad1:R2", "esp:25", "green", [ "v0" ] ],
+    [ "keypad1:R3", "esp:33", "green", [ "v0" ] ],
+    [ "keypad1:R4", "esp:32", "green", [ "v0" ] ],
+    [ "servo1:PWM", "esp:18", "green", [ "h-96", "v-28.6" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-96", "v86.5" ] ],
+    [ "servo1:GND", "esp:GND.2", "black", [ "h-28.8", "v-105.6", "h-76.8" ] ]
+  ],
+  "dependencies": {}
+}
